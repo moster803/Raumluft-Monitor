@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport-fit=cover: Inhalt bis unter Notch/Home-Indikator, Abstände über Safe-Area-Insets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Raumluft-Monitor</title>
+  <meta name="description" content="Raumluft-Monitor mit simulierten Werten – ein Design- und Code-Experiment.">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#F3F5F7">
+  <meta name="color-scheme" content="light">
+
+  <!-- iPhone / Safari: "Zum Home-Bildschirm" -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Raumluft">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <!-- Favicons -->
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app">
+
+    <!-- ============ 1. Messvorgang ============ -->
+    <section id="view-measure" class="view view--measure" aria-labelledby="measure-title">
+      <div class="measure">
+        <h1 id="measure-title" class="visually-hidden" tabindex="-1">Messung läuft</h1>
+        <div class="ring" id="measure-progress" role="progressbar"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="measure-text">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring__track" cx="60" cy="60" r="52" />
+            <circle class="ring__bar" id="measure-ring-bar" cx="60" cy="60" r="52" />
+          </svg>
+          <span class="ring__pulse" aria-hidden="true"></span>
+          <span class="ring__label"><span id="measure-percent">0</span><span class="ring__unit">%</span></span>
+        </div>
+        <p class="measure__text" id="measure-text">Sensoren werden kalibriert</p>
+        <p class="measure__hint">Einen Moment bitte …</p>
+      </div>
+    </section>
+
+    <!-- ============ 2. Hauptansicht ============ -->
+    <section id="view-main" class="view" hidden aria-labelledby="room-title">
+      <header class="topbar">
+        <div class="topbar__titles">
+          <p class="eyebrow">Raumluft-Monitor</p>
+          <h1 id="room-title" tabindex="-1">Wohnzimmer</h1>
+        </div>
+        <div class="menu-wrap">
+          <button type="button" class="icon-button" id="menu-button"
+                  aria-haspopup="true" aria-expanded="false" aria-controls="menu" aria-label="Menü">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+          </button>
+          <div class="menu" id="menu" hidden>
+            <button type="button" class="menu__item" data-action="info">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
+              Info &amp; Hinweise
+            </button>
+            <button type="button" class="menu__item" data-action="remeasure">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg>
+              Neu messen
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <nav class="rooms" id="rooms" role="tablist" aria-label="Raum wählen"></nav>
+
+      <section class="summary card" id="summary" data-status="good" aria-live="polite">
+        <span class="summary__icon" id="summary-icon" aria-hidden="true"></span>
+        <div class="summary__text">
+          <h2 class="summary__title" id="summary-title">Ihre Luftqualität ist ausgezeichnet</h2>
+          <p class="summary__detail" id="summary-detail"></p>
+        </div>
+        <p class="summary__meta">
+          <span class="live-dot" aria-hidden="true"></span>
+          Letzte Messung: <time id="summary-time"></time>
+        </p>
+        <p class="summary__sim">Simulierte Werte</p>
+      </section>
+
+      <h2 class="section-title">Messwerte</h2>
+      <div class="metrics" id="metrics"></div>
+
+      <section class="card chart-card" id="chart-card" aria-labelledby="chart-heading">
+        <h2 class="chart-card__heading" id="chart-heading">
+          Verlauf der letzten Stunde
+          <span class="chart-card__metric" id="chart-title"></span>
+        </h2>
+        <div class="chart-picker" id="chart-picker" aria-label="Messgröße für den Verlauf"></div>
+        <div class="chart" id="chart"></div>
+        <p class="chart-stats" id="chart-stats"></p>
+        <p class="chart-hint">Tippen und ziehen zeigt einzelne Werte.</p>
+      </section>
+
+      <p class="footnote">
+        Alle Werte sind simuliert. Es wird nichts gemessen.
+        <a href="#info">Mehr erfahren</a>
+      </p>
+    </section>
+
+    <!-- ============ 3. Info-Seite ============ -->
+    <section id="view-info" class="view" hidden aria-labelledby="info-title">
+      <header class="topbar">
+        <button type="button" class="back-button" id="info-back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          Zurück
+        </button>
+      </header>
+      <h1 class="page-title" id="info-title" tabindex="-1">Info &amp; Hinweise</h1>
+
+      <section class="card notice">
+        <h2>Simulierte Werte</h2>
+        <p>
+          Diese App ist ein <strong>Design- und Code-Experiment</strong>.
+          Alle angezeigten Werte sind <strong>Zufallswerte</strong>. Es wird nichts gemessen,
+          und es sind keine Sensoren angeschlossen.
+        </p>
+        <p>
+          Verlassen Sie sich nicht auf diese Anzeige. Zum Schutz vor Kohlenmonoxid, Gas
+          oder Rauch nutzen Sie bitte geprüfte Warnmelder.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>So lesen Sie die Farben</h2>
+        <ul class="legend">
+          <li><span class="legend__dot" data-status="good"></span><span><strong>Grün – Gut.</strong> Der Wert liegt im empfohlenen Bereich.</span></li>
+          <li><span class="legend__dot" data-status="moderate"></span><span><strong>Gelb – Erhöht.</strong> Lüften oder Ursache prüfen.</span></li>
+          <li><span class="legend__dot" data-status="poor"></span><span><strong>Rot – Kritisch.</strong> Sofort handeln.</span></li>
+        </ul>
+        <p class="muted">Die Simulation bleibt immer im grünen Bereich.</p>
+      </section>
+
+      <section class="card">
+        <h2>Grüne Bereiche</h2>
+        <p class="muted">Grobe Orientierungswerte für dieses Experiment, keine amtlichen Grenzwerte.</p>
+        <ul class="norms" id="info-ranges"></ul>
+      </section>
+
+      <p class="footnote">Version <span id="info-version"></span> · Funktioniert auch offline</p>
+    </section>
+
+  </div>
+</body>
+</html>
