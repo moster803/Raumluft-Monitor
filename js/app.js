@@ -6,7 +6,7 @@
  *   1. Konfiguration prüfen, Simulation anlegen (letzte Stunde wird vorberechnet)
  *   2. Messvorgang mit Fortschrittsring zeigen (ca. 4 Sekunden)
  *   3. Hauptansicht zeigen und den Takt der Simulation starten
- *   4. Verlaufsdiagramm, Menü und Info-Seite steuern
+ *   4. Verlaufsdiagramm und "Neu messen" steuern
  *   5. Service Worker für den Offline-Betrieb registrieren
  */
 
@@ -17,7 +17,6 @@ import {
   SIMULATION,
   CALIBRATION_STEPS,
   DEFAULTS,
-  APP_VERSION,
 } from './config.js';
 import { AirQualitySimulator, statusOf, worstStatus, validateMetrics } from './simulation.js';
 import { MonitorUI } from './ui.js';
@@ -80,11 +79,7 @@ ui.renderMetricCards(METRICS, (id) => {
   ui.scrollToChart();
 });
 ui.renderChartPicker(METRICS, state.chartMetric, selectChartMetric);
-ui.renderInfo(METRICS, APP_VERSION);
-ui.initMenu(handleMenuAction);
-
-document.querySelector('#info-back').addEventListener('click', () => navigate(''));
-window.addEventListener('hashchange', route);
+ui.onRemeasure(() => runMeasurement());
 simulator.subscribe(render);
 
 /* ------------------------------------------------------------------------ */
@@ -116,45 +111,6 @@ function selectChartMetric(id) {
   ui.setChartMetric(metricById(id));
   saveSettings();
   renderChart();
-}
-
-function handleMenuAction(action) {
-  if (action === 'info') navigate('info');
-  else if (action === 'home') navigate('');
-  else if (action === 'remeasure') {
-    navigate('');
-    runMeasurement();
-  }
-}
-
-/* ------------------------------------------------------------------------ */
-/* Navigation (Hash-basiert, damit die Zurück-Geste funktioniert)          */
-/* ------------------------------------------------------------------------ */
-
-let pushedInfo = false; // wurde die Info-Seite aus der App heraus geöffnet?
-
-/** Wechselt zwischen Hauptansicht ('') und Info-Seite ('info'). */
-function navigate(hash) {
-  const current = location.hash.slice(1);
-  if (current === hash) {
-    route();
-  } else if (hash) {
-    pushedInfo = true;
-    location.hash = hash; // löst 'hashchange' → route() aus
-  } else if (pushedInfo) {
-    pushedInfo = false;
-    history.back(); // Verlauf sauber halten
-  } else {
-    history.replaceState(null, '', location.pathname + location.search);
-    route();
-  }
-}
-
-function route() {
-  if (state.measuring) return; // während der Messung bleibt die Messansicht
-  const isInfo = location.hash === '#info';
-  if (!isInfo) pushedInfo = false;
-  ui.showView(isInfo ? 'info' : 'main');
 }
 
 /* ------------------------------------------------------------------------ */
@@ -189,7 +145,7 @@ function runMeasurement() {
       setTimeout(() => {
         state.measuring = false;
         simulator.tick(); // frischer Messwert zum Abschluss
-        route();
+        ui.showView('main');
         simulator.start();
         resolve();
       }, 350);

@@ -101,7 +101,6 @@ export const SIMULATION = Object.freeze({
  *   sim       Simulation: min/max = Schwankungsbereich (muss komplett im
  *             grünen Band liegen), base = typischer Wert, volatility =
  *             Stärke der Zufallsschritte als Anteil von (max - min).
- *   info      kurze Erklärung für die Info-Seite
  */
 export const METRICS = Object.freeze([
   {
@@ -119,7 +118,6 @@ export const METRICS = Object.freeze([
       { upTo: Infinity, status: 'poor' },
     ],
     sim: { min: 20.8, max: 21.0, base: 20.9, volatility: 0.03 },
-    info: 'Normale Außenluft enthält etwa 20,9 % Sauerstoff.',
   },
   {
     id: 'co',
@@ -134,7 +132,6 @@ export const METRICS = Object.freeze([
       { upTo: Infinity, status: 'poor' },
     ],
     sim: { min: 0, max: 2, base: 0.6, volatility: 0.03 },
-    info: 'Geruchloses Gas aus unvollständiger Verbrennung.',
   },
   {
     id: 'co2',
@@ -149,7 +146,6 @@ export const METRICS = Object.freeze([
       { upTo: Infinity, status: 'poor' },
     ],
     sim: { min: 450, max: 700, base: 560, volatility: 0.025 },
-    info: 'Steigt durch Atemluft. Ein guter Hinweis, wann gelüftet werden sollte.',
   },
   {
     id: 'ch4',
@@ -165,7 +161,6 @@ export const METRICS = Object.freeze([
     ],
     // Bleibt durch Rundung auf 0 Nachkommastellen in der Anzeige bei 0 ppm.
     sim: { min: 0, max: 0.4, base: 0.1, volatility: 0.03 },
-    info: 'Hauptbestandteil von Erdgas. In Wohnräumen normalerweise nicht vorhanden.',
   },
   {
     id: 'radon',
@@ -180,7 +175,6 @@ export const METRICS = Object.freeze([
       { upTo: Infinity, status: 'poor' },
     ],
     sim: { min: 20, max: 60, base: 38, volatility: 0.025 },
-    info: 'Natürliches radioaktives Gas aus dem Boden.',
   },
   {
     id: 'hcho',
@@ -195,7 +189,6 @@ export const METRICS = Object.freeze([
       { upTo: Infinity, status: 'poor' },
     ],
     sim: { min: 0.01, max: 0.045, base: 0.022, volatility: 0.025 },
-    info: 'Kann aus Möbeln, Klebern und Bodenbelägen ausdünsten.',
   },
   {
     id: 'pm25',
@@ -210,7 +203,6 @@ export const METRICS = Object.freeze([
       { upTo: Infinity, status: 'poor' },
     ],
     sim: { min: 3, max: 10, base: 5.5, volatility: 0.035 },
-    info: 'Sehr kleine Partikel, z. B. vom Kochen, von Kerzen oder von draußen.',
   },
   {
     id: 'humidity',
@@ -227,7 +219,6 @@ export const METRICS = Object.freeze([
       { upTo: Infinity, status: 'poor' },
     ],
     sim: { min: 40, max: 55, base: 47, volatility: 0.025 },
-    info: 'Relative Luftfeuchtigkeit. 40 bis 60 % gelten als angenehm.',
   },
   {
     id: 'temperature',
@@ -244,7 +235,6 @@ export const METRICS = Object.freeze([
       { upTo: Infinity, status: 'poor' },
     ],
     sim: { min: 20, max: 23, base: 21.5, volatility: 0.02 },
-    info: 'Raumtemperatur. Zwischen 19 und 24 °C fühlen sich die meisten wohl.',
   },
 ]);
 
@@ -273,5 +263,5 @@ export const DEFAULTS = Object.freeze({
   chartMetric: 'co2',
 });
 
-/** Version, wird auf der Info-Seite angezeigt. Bei Änderungen auch in sw.js anpassen. */
-export const APP_VERSION = '1.1.0';
+/** Version der App. Bei Änderungen auch CACHE_VERSION in sw.js anpassen. */
+export const APP_VERSION = '1.2.0';

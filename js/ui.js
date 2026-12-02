@@ -335,7 +335,6 @@ export class MonitorUI {
       views: {
         measure: $('#view-measure'),
         main: $('#view-main'),
-        info: $('#view-info'),
       },
       measureRing: $('#measure-ring-bar'),
       measurePercent: $('#measure-percent'),
@@ -352,10 +351,7 @@ export class MonitorUI {
       chart: $('#chart'),
       chartStats: $('#chart-stats'),
       chartCard: $('#chart-card'),
-      infoRanges: $('#info-ranges'),
-      infoVersion: $('#info-version'),
-      menuButton: $('#menu-button'),
-      menu: $('#menu'),
+      remeasureButton: $('#remeasure-button'),
     };
     /** metricId -> { card, number, pill, pillText, bar } */
     this.cards = new Map();
@@ -364,7 +360,7 @@ export class MonitorUI {
 
   /* ---------- Ansichten ---------- */
 
-  /** Zeigt genau eine Ansicht: 'measure' | 'main' | 'info'. */
+  /** Zeigt genau eine Ansicht: 'measure' | 'main'. */
   showView(name) {
     for (const [key, view] of Object.entries(this.el.views)) {
       view.hidden = key !== name;
@@ -571,60 +567,10 @@ export class MonitorUI {
       }</span>`;
   }
 
-  /* ---------- Info-Seite ---------- */
+  /* ---------- Neu messen ---------- */
 
-  renderInfo(metrics, version) {
-    const rows = metrics.map((m) =>
-      h(
-        'li',
-        { class: 'norm' },
-        h(
-          'span',
-          { class: 'norm__head' },
-          h('span', { class: 'norm__name', text: m.name }),
-          h('span', { class: 'norm__range', text: formatGreenRange(m) }),
-        ),
-        h('span', { class: 'norm__info', text: m.info }),
-      ),
-    );
-    this.el.infoRanges.replaceChildren(...rows);
-    this.el.infoVersion.textContent = version;
-  }
-
-  /* ---------- Menü ---------- */
-
-  /**
-   * Verdrahtet das kleine Menü oben rechts.
-   * @param {(action:string)=>void} onAction  'home' | 'info' | 'remeasure'
-   */
-  initMenu(onAction) {
-    const { menuButton, menu } = this.el;
-    const open = () => {
-      menu.hidden = false;
-      menuButton.setAttribute('aria-expanded', 'true');
-      menu.querySelector('button')?.focus();
-    };
-    const close = (focusButton = false) => {
-      menu.hidden = true;
-      menuButton.setAttribute('aria-expanded', 'false');
-      if (focusButton) menuButton.focus();
-    };
-    menuButton.addEventListener('click', (e) => {
-      e.stopPropagation();
-      menu.hidden ? open() : close();
-    });
-    menu.addEventListener('click', (e) => {
-      const item = e.target.closest('[data-action]');
-      if (!item) return;
-      close();
-      onAction(item.dataset.action);
-    });
-    document.addEventListener('click', (e) => {
-      if (!menu.hidden && !menu.contains(e.target)) close();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !menu.hidden) close(true);
-    });
-    this.closeMenu = () => close();
+  /** Verdrahtet den Knopf oben rechts, der den Messvorgang neu startet. */
+  onRemeasure(handler) {
+    this.el.remeasureButton.addEventListener('click', handler);
   }
 }

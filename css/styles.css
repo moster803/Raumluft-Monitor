@@ -110,10 +110,6 @@ a {
   white-space: nowrap;
 }
 
-.muted {
-  color: var(--text-muted);
-}
-
 /* ---------- Layout ---------- */
 .app {
   max-width: 1080px;
@@ -273,14 +269,11 @@ h1:focus {
   outline: none;
 }
 
-/* ---------- Menü ---------- */
-.menu-wrap {
-  position: relative;
-}
-
+/* ---------- Knopf "Neu messen" ---------- */
 .icon-button {
   display: grid;
   place-items: center;
+  flex: none;
   width: 56px;
   height: 56px;
   border: 0;
@@ -288,55 +281,19 @@ h1:focus {
   background: var(--surface);
   box-shadow: var(--shadow);
   cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.icon-button:active {
+  transform: scale(0.94);
 }
 
 .icon-button svg {
   width: 26px;
   height: 26px;
-  fill: var(--text);
-}
-
-.menu {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 10px);
-  z-index: 10;
-  min-width: 260px;
-  padding: 8px;
-  background: var(--surface);
-  border-radius: var(--radius);
-  box-shadow: 0 10px 40px rgba(21, 32, 43, 0.16);
-  animation: view-in 0.18s ease both;
-}
-
-.menu__item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  min-height: 56px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 12px;
-  background: none;
-  text-align: left;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.menu__item:hover,
-.menu__item:focus-visible {
-  background: var(--surface-muted);
-}
-
-.menu__item svg,
-.back-button svg {
-  width: 24px;
-  height: 24px;
-  flex: none;
   fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
+  stroke: var(--text);
+  stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -832,126 +789,6 @@ h1:focus {
   color: var(--text-muted);
 }
 
-/* ---------- Fußzeile ---------- */
-.footnote {
-  margin: 28px 4px 0;
-  font-size: 18px;
-  color: var(--text-muted);
-  text-align: center;
-}
-
-/* ==========================================================================
-   3. Info-Seite
-   ========================================================================== */
-.back-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 52px;
-  padding: 0 18px 0 10px;
-  margin-left: -10px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--accent);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.back-button:hover {
-  background: var(--surface-muted);
-}
-
-.page-title {
-  margin: 4px 4px 22px;
-}
-
-#view-info .card + .card {
-  margin-top: 16px;
-}
-
-#view-info .card h2 {
-  font-size: 22px;
-  margin-bottom: 10px;
-}
-
-#view-info .card p + p {
-  margin-top: 10px;
-}
-
-.notice {
-  border-left: 6px solid var(--moderate);
-}
-
-.legend,
-.norms {
-  list-style: none;
-  margin: 0 0 12px;
-  padding: 0;
-  display: grid;
-  gap: 12px;
-}
-
-.legend li {
-  display: flex;
-  gap: 14px;
-  align-items: baseline;
-}
-
-.legend__dot {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  transform: translateY(1px);
-}
-
-.legend__dot[data-status="good"] {
-  background: var(--good);
-}
-
-.legend__dot[data-status="moderate"] {
-  background: #c98a1a;
-}
-
-.legend__dot[data-status="poor"] {
-  background: var(--poor);
-}
-
-.norms {
-  margin-top: 14px;
-  gap: 0;
-}
-
-.norm {
-  display: grid;
-  gap: 2px;
-  padding: 14px 0;
-  border-top: 1px solid var(--border);
-}
-
-.norm__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 12px;
-}
-
-.norm__name {
-  font-weight: 600;
-}
-
-.norm__range {
-  color: var(--good);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.norm__info {
-  font-size: 18px;
-  color: var(--text-muted);
-}
-
 /* ==========================================================================
    Größere Bildschirme
    ========================================================================== */
@@ -978,11 +815,6 @@ h1:focus {
 @media (min-width: 980px) {
   .metrics {
     grid-template-columns: repeat(3, 1fr);
-  }
-
-  #view-info {
-    max-width: 720px;
-    margin: 0 auto;
   }
 }
 

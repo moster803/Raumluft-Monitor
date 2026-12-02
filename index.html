@@ -54,22 +54,9 @@
         <div class="topbar__titles">
           <h1 id="main-title" tabindex="-1">Raumluft</h1>
         </div>
-        <div class="menu-wrap">
-          <button type="button" class="icon-button" id="menu-button"
-                  aria-haspopup="true" aria-expanded="false" aria-controls="menu" aria-label="Menü">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
-          </button>
-          <div class="menu" id="menu" hidden>
-            <button type="button" class="menu__item" data-action="info">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
-              Info &amp; Hinweise
-            </button>
-            <button type="button" class="menu__item" data-action="remeasure">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg>
-              Neu messen
-            </button>
-          </div>
-        </div>
+        <button type="button" class="icon-button" id="remeasure-button" aria-label="Neu messen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg>
+        </button>
       </header>
 
       <section class="summary card" id="summary" data-status="good" aria-live="polite">
@@ -100,47 +87,6 @@
       </section>
     </section>
 
-    <!-- ============ 3. Info-Seite ============ -->
-    <section id="view-info" class="view" hidden aria-labelledby="info-title">
-      <header class="topbar">
-        <button type="button" class="back-button" id="info-back">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-          Zurück
-        </button>
-      </header>
-      <h1 class="page-title" id="info-title" tabindex="-1">Info &amp; Hinweise</h1>
-
-      <section class="card notice">
-        <h2>Simulierte Werte</h2>
-        <p>
-          Diese App ist ein <strong>Design- und Code-Experiment</strong>.
-          Alle angezeigten Werte sind <strong>Zufallswerte</strong>. Es wird nichts gemessen,
-          und es sind keine Sensoren angeschlossen.
-        </p>
-        <p>
-          Verlassen Sie sich nicht auf diese Anzeige. Zum Schutz vor Kohlenmonoxid, Gas
-          oder Rauch nutzen Sie bitte geprüfte Warnmelder.
-        </p>
-      </section>
-
-      <section class="card">
-        <h2>So lesen Sie die Farben</h2>
-        <ul class="legend">
-          <li><span class="legend__dot" data-status="good"></span><span><strong>Grün – Gut.</strong> Der Wert liegt im empfohlenen Bereich.</span></li>
-          <li><span class="legend__dot" data-status="moderate"></span><span><strong>Gelb – Erhöht.</strong> Lüften oder Ursache prüfen.</span></li>
-          <li><span class="legend__dot" data-status="poor"></span><span><strong>Rot – Kritisch.</strong> Sofort handeln.</span></li>
-        </ul>
-        <p class="muted">Die Simulation bleibt immer im grünen Bereich.</p>
-      </section>
-
-      <section class="card">
-        <h2>Grüne Bereiche</h2>
-        <p class="muted">Grobe Orientierungswerte für dieses Experiment, keine amtlichen Grenzwerte.</p>
-        <ul class="norms" id="info-ranges"></ul>
-      </section>
-
-      <p class="footnote">Version <span id="info-version"></span> · Funktioniert auch offline</p>
-    </section>
 
   </div>
 </body>

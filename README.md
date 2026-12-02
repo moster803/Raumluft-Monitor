@@ -22,37 +22,54 @@ Alternativ zum Beispiel mit Node.js:
 npx serve .
 ```
 
-## Auf dem iPhone zum Home-Bildschirm hinzufügen
+## Auf dem iPhone installieren (ohne PC)
 
-1. Die App in **Safari** öffnen (siehe „Auf das iPhone bringen“ unten).
-2. Unten auf das **Teilen-Symbol** tippen (Quadrat mit Pfeil nach oben).
-3. Nach unten scrollen und **„Zum Home-Bildschirm“** wählen.
-4. Den Namen („Raumluft“) bei Bedarf anpassen und auf **„Hinzufügen“** tippen.
-5. Die App startet ab jetzt vom Home-Bildschirm im Vollbild, ohne Safari-Leisten.
+Die App liegt auf GitHub Pages. Das iPhone braucht **nur einmal** Internet
+(WLAN oder mobile Daten), danach läuft sie komplett offline – auch in einem
+Netzwerk ohne Internet und ohne PC.
 
-### Auf das iPhone bringen
+**Einmalig: GitHub Pages einschalten** (am PC oder im Browser auf dem iPhone)
 
-- **Zum Ausprobieren im WLAN:** Am Rechner `python3 -m http.server 8000` starten,
-  die IP-Adresse des Rechners nachsehen (z. B. `192.168.178.20`) und auf dem iPhone
-  `http://192.168.178.20:8000` öffnen. Hinzufügen zum Home-Bildschirm funktioniert so,
-  **Offline-Betrieb aber nicht**: Safari erlaubt Service Worker nur über HTTPS
-  (oder `localhost`).
-- **Für vollen Offline-Betrieb:** Den Ordner auf einen HTTPS-Host legen, z. B.
-  GitHub Pages, Netlify oder Cloudflare Pages. Alle Pfade sind relativ, die App
-  läuft also auch in einem Unterordner. Einmal online öffnen, zum Home-Bildschirm
-  hinzufügen – danach startet sie auch im Flugmodus.
+1. Auf github.com das Repository `Raumluft-Monitor` öffnen.
+2. **Settings → Pages**.
+3. Unter **Source** „Deploy from a branch“, Branch `main`, Ordner `/ (root)` → **Save**.
+4. Nach ein bis zwei Minuten ist die App erreichbar unter
+   `https://moster803.github.io/Raumluft-Monitor/`.
+
+**Auf dem iPhone (mit Internet)**
+
+1. Die Adresse oben in **Safari** öffnen und den Messvorgang einmal durchlaufen lassen.
+2. Auf das **Teilen-Symbol** tippen (Quadrat mit Pfeil nach oben).
+3. **„Zum Home-Bildschirm“** wählen und auf **„Hinzufügen“** tippen.
+4. **Wichtig:** Die App jetzt einmal **vom Home-Bildschirm aus** öffnen, solange noch
+   Internet da ist. iOS gibt Home-Bildschirm-Apps einen eigenen Speicher – erst bei
+   diesem Start legt die App ihre Offline-Kopie dort ab.
+5. Zum Prüfen: Flugmodus einschalten, App schließen (nach oben wischen) und neu
+   öffnen. Startet sie, ist alles bereit.
+
+Danach ins Netzwerk ohne Internet wechseln – die App braucht keine Verbindung mehr.
+
+**Nach einer Änderung am Code** muss das iPhone die App einmal mit Internet öffnen,
+damit es die neue Version lädt (siehe „Nach Änderungen“ unten).
+
+### Zum Entwickeln am PC
+
+Ein lokaler Server reicht (ES-Module und Service Worker laufen nicht über `file://`).
+Über die IP-Adresse des PCs lässt sich die App auch im WLAN auf dem iPhone ansehen,
+dann aber **nicht offline**: Safari erlaubt Service Worker nur über HTTPS oder
+`localhost`.
 
 ## Aufbau
 
 ```
-index.html            Seitengerüst mit drei Ansichten (Messung, Übersicht, Info)
+index.html            Seitengerüst mit zwei Ansichten (Messung, Übersicht)
 manifest.json         PWA-Manifest (Name, Farben, Icons, Hochformat)
 sw.js                 Service Worker: speichert alle Dateien für den Offline-Betrieb
 css/styles.css        Gestaltung, Design-Tokens oben in :root
 js/config.js          ALLE Werte: Messgrößen, Ampel-Grenzen, Schwankungsbereiche, Messort, Zeiten
 js/simulation.js      Wertegenerator (geglätteter Random Walk), Ampel-Bewertung, Verlauf
-js/ui.js              Rendering: Karten, Balken, Zusammenfassung, Liniendiagramm, Menü
-js/app.js             Start, Messvorgang, Navigation, Service-Worker-Registrierung
+js/ui.js              Rendering: Karten, Balken, Zusammenfassung, Liniendiagramm
+js/app.js             Start, Messvorgang, "Neu messen", Service-Worker-Registrierung
 icons/                App-Icons (SVG-Vorlage + PNGs, inkl. apple-touch-icon)
 ```
 
