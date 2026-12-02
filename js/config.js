@@ -264,4 +264,4 @@ export const DEFAULTS = Object.freeze({
 });
 
 /** Version der App. Bei Änderungen auch CACHE_VERSION in sw.js anpassen. */
-export const APP_VERSION = '1.2.0';
+export const APP_VERSION = '1.3.0';
