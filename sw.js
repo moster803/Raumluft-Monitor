@@ -12,7 +12,7 @@
  * Version laden und alte Caches gelöscht werden.
  */
 
-const CACHE_VERSION = 'v1.0.0';
+const CACHE_VERSION = 'v1.1.0';
 const CACHE_NAME = `raumluft-monitor-${CACHE_VERSION}`;
 
 /** Alle Dateien, die für den Offline-Betrieb nötig sind (relativ zu sw.js). */

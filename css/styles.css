@@ -261,11 +261,6 @@ a {
   margin-bottom: 8px;
 }
 
-.eyebrow {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--text-muted);
-}
 
 h1 {
   font-size: 34px;
@@ -346,8 +341,7 @@ h1:focus {
   stroke-linejoin: round;
 }
 
-/* ---------- Chips (Raumauswahl, Diagramm-Auswahl) ---------- */
-.rooms,
+/* ---------- Chips (Diagramm-Auswahl) ---------- */
 .chart-picker {
   display: flex;
   gap: 10px;
@@ -360,14 +354,10 @@ h1:focus {
   padding: 4px var(--gutter) 8px;
 }
 
-.rooms::-webkit-scrollbar,
 .chart-picker::-webkit-scrollbar {
   display: none;
 }
 
-.rooms {
-  margin-bottom: 14px;
-}
 
 .chip {
   flex: none;
@@ -383,7 +373,6 @@ h1:focus {
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
-.chip[aria-selected="true"],
 .chip[aria-pressed="true"] {
   background: var(--text);
   border-color: var(--text);
@@ -1002,7 +991,7 @@ h1:focus {
     box-shadow: 0 1px 2px rgba(21, 32, 43, 0.05), 0 10px 28px rgba(21, 32, 43, 0.09);
   }
 
-  .chip:hover:not([aria-selected="true"]):not([aria-pressed="true"]) {
+  .chip:hover:not([aria-pressed="true"]) {
     border-color: #c5ced7;
   }
 }

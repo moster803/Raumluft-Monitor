@@ -6,7 +6,7 @@
  *   1. Konfiguration prüfen, Simulation anlegen (letzte Stunde wird vorberechnet)
  *   2. Messvorgang mit Fortschrittsring zeigen (ca. 4 Sekunden)
  *   3. Hauptansicht zeigen und den Takt der Simulation starten
- *   4. Raumwahl, Verlaufsdiagramm, Menü und Info-Seite steuern
+ *   4. Verlaufsdiagramm, Menü und Info-Seite steuern
  *   5. Service Worker für den Offline-Betrieb registrieren
  */
 
@@ -41,7 +41,7 @@ function saveSettings() {
   try {
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ room: state.room, chartMetric: state.chartMetric }),
+      JSON.stringify({ chartMetric: state.chartMetric }),
     );
   } catch {
     /* ohne Speicher geht es auch */
@@ -50,7 +50,8 @@ function saveSettings() {
 
 const saved = loadSettings();
 const state = {
-  room: ROOMS.some((r) => r.id === saved.room) ? saved.room : DEFAULTS.room,
+  /** Es gibt nur einen Messort (siehe ROOMS in config.js). */
+  room: ROOMS[0].id,
   chartMetric: METRICS.some((m) => m.id === saved.chartMetric)
     ? saved.chartMetric
     : DEFAULTS.chartMetric,
@@ -58,7 +59,6 @@ const state = {
 };
 
 const metricById = (id) => METRICS.find((m) => m.id === id);
-const roomById = (id) => ROOMS.find((r) => r.id === id);
 
 /* ------------------------------------------------------------------------ */
 /* Initialisierung                                                          */
@@ -75,7 +75,6 @@ const simulator = new AirQualitySimulator({
   simulation: SIMULATION,
 });
 
-ui.renderRooms(ROOMS, state.room, selectRoom);
 ui.renderMetricCards(METRICS, (id) => {
   selectChartMetric(id);
   ui.scrollToChart();
@@ -92,7 +91,7 @@ simulator.subscribe(render);
 /* Rendering                                                                */
 /* ------------------------------------------------------------------------ */
 
-/** Zeichnet Karten, Zusammenfassung und Verlauf für den aktuellen Raum. */
+/** Zeichnet Karten, Zusammenfassung und Verlauf. */
 function render() {
   const { time, values } = simulator.getCurrent(state.room);
   const statuses = {};
@@ -111,14 +110,6 @@ function renderChart(time = simulator.lastTime) {
 /* ------------------------------------------------------------------------ */
 /* Interaktion                                                              */
 /* ------------------------------------------------------------------------ */
-
-function selectRoom(id) {
-  if (id === state.room) return;
-  state.room = id;
-  ui.setActiveRoom(roomById(id));
-  saveSettings();
-  render();
-}
 
 function selectChartMetric(id) {
   state.chartMetric = id;

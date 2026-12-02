@@ -49,10 +49,10 @@ index.html            Seitengerüst mit drei Ansichten (Messung, Übersicht, Inf
 manifest.json         PWA-Manifest (Name, Farben, Icons, Hochformat)
 sw.js                 Service Worker: speichert alle Dateien für den Offline-Betrieb
 css/styles.css        Gestaltung, Design-Tokens oben in :root
-js/config.js          ALLE Werte: Messgrößen, Ampel-Grenzen, Schwankungsbereiche, Räume, Zeiten
+js/config.js          ALLE Werte: Messgrößen, Ampel-Grenzen, Schwankungsbereiche, Messort, Zeiten
 js/simulation.js      Wertegenerator (geglätteter Random Walk), Ampel-Bewertung, Verlauf
 js/ui.js              Rendering: Karten, Balken, Zusammenfassung, Liniendiagramm, Menü
-js/app.js             Start, Messvorgang, Raumwahl, Navigation, Service-Worker-Registrierung
+js/app.js             Start, Messvorgang, Navigation, Service-Worker-Registrierung
 icons/                App-Icons (SVG-Vorlage + PNGs, inkl. apple-touch-icon)
 ```
 
@@ -62,7 +62,8 @@ Alles Fachliche steht in `js/config.js`:
 
 - `METRICS`: je Messgröße Einheit, Nachkommastellen, Balkenbereich (`scale`),
   Ampel-Bänder (`bands`) und Simulation (`sim.min`, `sim.max`, `sim.base`, `sim.volatility`).
-- `ROOMS`: Räume mit abweichenden Grundwerten (`base`).
+- `ROOMS`: der Messort (genau einer, da das Gerät nur an einer Stelle misst).
+  Der Simulator kann mehrere Orte parallel rechnen, falls man das später braucht.
 - `TIMING`: Dauer des Messvorgangs, Takt (2–3 s), Länge des Verlaufs (1 h).
 - `SIMULATION`: Glättung, Rückstellkraft und Trägheit des Zufallsgenerators.
 

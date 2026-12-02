@@ -49,11 +49,10 @@
     </section>
 
     <!-- ============ 2. Hauptansicht ============ -->
-    <section id="view-main" class="view" hidden aria-labelledby="room-title">
+    <section id="view-main" class="view" hidden aria-labelledby="main-title">
       <header class="topbar">
         <div class="topbar__titles">
-          <p class="eyebrow">Raumluft-Monitor</p>
-          <h1 id="room-title" tabindex="-1">Wohnzimmer</h1>
+          <h1 id="main-title" tabindex="-1">Raumluft</h1>
         </div>
         <div class="menu-wrap">
           <button type="button" class="icon-button" id="menu-button"
@@ -72,8 +71,6 @@
           </div>
         </div>
       </header>
-
-      <nav class="rooms" id="rooms" role="tablist" aria-label="Raum wählen"></nav>
 
       <section class="summary card" id="summary" data-status="good" aria-live="polite">
         <span class="summary__icon" id="summary-icon" aria-hidden="true"></span>
@@ -101,11 +98,6 @@
         <p class="chart-stats" id="chart-stats"></p>
         <p class="chart-hint">Tippen und ziehen zeigt einzelne Werte.</p>
       </section>
-
-      <p class="footnote">
-        Alle Werte sind simuliert. Es wird nichts gemessen.
-        <a href="#info">Mehr erfahren</a>
-      </p>
     </section>
 
     <!-- ============ 3. Info-Seite ============ -->

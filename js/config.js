@@ -5,7 +5,7 @@
  * Hier stehen ALLE fachlichen Werte an einer Stelle:
  *   - Messgrößen mit Einheit, Anzeigebereich und Ampel-Grenzen
  *   - Schwankungsbereiche der Simulation
- *   - Räume mit ihren leicht unterschiedlichen Grundwerten
+ *   - Messort mit optional abweichenden Grundwerten
  *   - Zeiten (Kalibrierung, Aktualisierungsintervall, Verlaufslänge)
  *   - Texte für die Statusanzeige
  *
@@ -249,40 +249,29 @@ export const METRICS = Object.freeze([
 ]);
 
 /**
- * Räume
- * -----
+ * Messorte
+ * --------
+ * Das Gerät misst nur dort, wo es gerade liegt – daher gibt es genau einen
+ * Messort. Der Simulator (simulation.js) kann trotzdem mehrere Orte parallel
+ * rechnen; für ein Projekt mit mehreren Sensoren einfach weitere Einträge
+ * ergänzen.
+ *
  * `base` überschreibt den Grundwert (`sim.base`) einzelner Messgrößen.
  * Der Wert wird automatisch in den Schwankungsbereich (`sim.min`…`sim.max`)
  * eingepasst, kann also nie aus dem grünen Bereich herausführen.
  */
 export const ROOMS = Object.freeze([
   {
-    id: 'wohnzimmer',
-    name: 'Wohnzimmer',
-    base: { co2: 560, temperature: 21.8, humidity: 46 },
-  },
-  {
-    id: 'kueche',
-    name: 'Küche',
-    base: { co2: 620, co: 1.1, pm25: 8, humidity: 51, temperature: 22.3, hcho: 0.028 },
-  },
-  {
-    id: 'schlafzimmer',
-    name: 'Schlafzimmer',
-    base: { co2: 650, temperature: 20.4, humidity: 48, pm25: 4 },
-  },
-  {
-    id: 'bad',
-    name: 'Bad',
-    base: { co2: 520, humidity: 54, temperature: 22.6, radon: 45 },
+    id: 'raum',
+    name: 'Raum',
+    base: {},
   },
 ]);
 
 /** Startwerte der Oberfläche. */
 export const DEFAULTS = Object.freeze({
-  room: 'wohnzimmer',
   chartMetric: 'co2',
 });
 
 /** Version, wird auf der Info-Seite angezeigt. Bei Änderungen auch in sw.js anpassen. */
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';

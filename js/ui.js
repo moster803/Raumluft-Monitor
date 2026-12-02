@@ -341,8 +341,6 @@ export class MonitorUI {
       measurePercent: $('#measure-percent'),
       measureText: $('#measure-text'),
       measureProgress: $('#measure-progress'),
-      roomTitle: $('#room-title'),
-      rooms: $('#rooms'),
       summary: $('#summary'),
       summaryIcon: $('#summary-icon'),
       summaryTitle: $('#summary-title'),
@@ -373,10 +371,8 @@ export class MonitorUI {
     }
     if (name !== 'measure') window.scrollTo(0, 0);
     // Aktive Chips sichtbar machen (ging nicht, solange die Ansicht verborgen war)
-    for (const bar of [this.el.rooms, this.el.chartPicker]) {
-      const active = bar.querySelector('[aria-selected="true"], [aria-pressed="true"]');
-      if (active) revealChip(bar, active);
-    }
+    const active = this.el.chartPicker.querySelector('[aria-pressed="true"]');
+    if (active) revealChip(this.el.chartPicker, active);
     // Fokus für Screenreader/Tastatur auf die Überschrift der neuen Ansicht setzen
     const heading = this.el.views[name].querySelector('h1');
     heading?.focus({ preventScroll: true });
@@ -403,34 +399,6 @@ export class MonitorUI {
       void this.el.measureText.offsetWidth;
       this.el.measureText.classList.add('is-changing');
       this.el.measureText.textContent = text;
-    }
-  }
-
-  /* ---------- Raumauswahl ---------- */
-
-  renderRooms(rooms, activeId, onSelect) {
-    this.el.rooms.replaceChildren(
-      ...rooms.map((room) => {
-        const btn = h('button', {
-          type: 'button',
-          class: 'chip',
-          role: 'tab',
-          'data-room': room.id,
-          text: room.name,
-        });
-        btn.addEventListener('click', () => onSelect(room.id));
-        return btn;
-      }),
-    );
-    this.setActiveRoom(rooms.find((r) => r.id === activeId));
-  }
-
-  setActiveRoom(room) {
-    this.el.roomTitle.textContent = room.name;
-    for (const btn of this.el.rooms.children) {
-      const active = btn.dataset.room === room.id;
-      btn.setAttribute('aria-selected', String(active));
-      if (active) revealChip(this.el.rooms, btn);
     }
   }
 
